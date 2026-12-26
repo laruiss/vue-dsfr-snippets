@@ -1534,7 +1534,6 @@
       "<DsfrTag",
       "  :label=\"${1:label}\"",
       "  icon=\"${2:fr-icon-checkbox-circle-line}\"",
-      "  ${3:icon-only}",
       "/>"
     ],
     "description": "Crée un DsfrTag avec une icône"
