@@ -200,6 +200,95 @@
     ],
     "description": "Crée un DsfrCard"
   },
+  "DsfrCard (simple)": {
+    "scope": "html",
+    "prefix": "DsfrCard (simple)",
+    "body": [
+      "<DsfrCard",
+      "  :title=\"${1:title}\"",
+      "  :description=\"${2:description}\"",
+      "  :link=\"${3:link}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrCard simple"
+  },
+  "DsfrCard (horizontale)": {
+    "scope": "html",
+    "prefix": "DsfrCard (horizontale)",
+    "body": [
+      "<DsfrCard",
+      "  :title=\"${1:title}\"",
+      "  :description=\"${2:description}\"",
+      "  :link=\"${3:link}\"",
+      "  :img-src=\"${4:imgSrc}\"",
+      "  img-ratio=\"${5|md,sm,lg|}\"",
+      "  horizontal",
+      "/>"
+    ],
+    "description": "Crée un DsfrCard horizontal avec une image"
+  },
+  "DsfrCard (téléchargement)": {
+    "scope": "html",
+    "prefix": "DsfrCard (téléchargement)",
+    "body": [
+      "<DsfrCard",
+      "  title=\"${1:Télécharger le document}\"",
+      "  :description=\"${2:description}\"",
+      "  link=\"${3:https://example.com/document.pdf}\"",
+      "  :title-link-attrs=\"{ download: '' }\"",
+      "  end-detail=\"${4:PDF – 61,88 ko}\"",
+      "  download",
+      "/>"
+    ],
+    "description": "Crée un DsfrCard de téléchargement de fichier"
+  },
+  "DsfrCard (avec badges)": {
+    "scope": "html",
+    "prefix": "DsfrCard (avec badges)",
+    "body": [
+      "<DsfrCard",
+      "  :title=\"${1:title}\"",
+      "  :description=\"${2:description}\"",
+      "  :link=\"${3:link}\"",
+      "  :badges=\"[",
+      "    { label: '${4:Nouveau}', type: '${5|new,info,success,warning,error|}' },",
+      "  ]\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrCard avec des badges"
+  },
+  "DsfrCard (avec boutons)": {
+    "scope": "html",
+    "prefix": "DsfrCard (avec boutons)",
+    "body": [
+      "<DsfrCard",
+      "  :title=\"${1:title}\"",
+      "  :description=\"${2:description}\"",
+      "  :buttons=\"[",
+      "    { label: '${3:Action principale}', onClick: ${4:onPrimary} },",
+      "    { label: '${5:Action secondaire}', secondary: true, onClick: ${6:onSecondary} },",
+      "  ]\"",
+      "  no-arrow",
+      "/>"
+    ],
+    "description": "Crée un DsfrCard avec des boutons"
+  },
+  "DsfrCard (avec détails)": {
+    "scope": "html",
+    "prefix": "DsfrCard (avec détails)",
+    "body": [
+      "<DsfrCard",
+      "  :title=\"${1:title}\"",
+      "  :description=\"${2:description}\"",
+      "  :link=\"${3:link}\"",
+      "  :detail=\"${4:detail}\"",
+      "  detail-icon=\"${5:fr-icon-calendar-line}\"",
+      "  :end-detail=\"${6:endDetail}\"",
+      "  end-detail-icon=\"${7:fr-icon-information-line}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrCard avec des détails et leurs icônes, en début et en fin de carte"
+  },
   "DsfrCheckbox": {
     "scope": "html",
     "prefix": "DsfrCheckbox",
@@ -246,6 +335,93 @@
       "/>"
     ],
     "description": "Crée un DsfrConsent"
+  },
+  "DsfrDataTable": {
+    "scope": "html",
+    "prefix": "DsfrDataTable",
+    "body": [
+      "<DsfrDataTable",
+      "  :title=\"${1:title}\"",
+      "  :headers-row=\"${2:headersRow}\"",
+      "  :rows=\"${3:rows}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrDataTable simple"
+  },
+  "DsfrDataTable (avec sélection)": {
+    "scope": "html",
+    "prefix": "DsfrDataTable (avec sélection)",
+    "body": [
+      "<DsfrDataTable",
+      "  v-model:selection=\"${1:selection}\"",
+      "  :title=\"${2:title}\"",
+      "  :headers-row=\"[",
+      "    { key: '${3:id}', label: '${4:Identifiant}' },",
+      "    { key: '${5:name}', label: '${6:Nom}' },",
+      "  ]\"",
+      "  :rows=\"${7:rows}\"",
+      "  row-key=\"${3:id}\"",
+      "  selectable-rows",
+      "/>"
+    ],
+    "description": "Crée un DsfrDataTable avec sélection de lignes (row-key : clé de la colonne qui identifie la ligne)"
+  },
+  "DsfrDataTable (avec row-key)": {
+    "scope": "html",
+    "prefix": "DsfrDataTable (avec row-key)",
+    "body": [
+      "<DsfrDataTable",
+      "  :title=\"${1:title}\"",
+      "  :headers-row=\"['${2:Identifiant}', '${3:Nom}']\"",
+      "  :rows=\"[",
+      "    [${4:1}, '${5:Première ligne}'],",
+      "    [${6:2}, '${7:Deuxième ligne}'],",
+      "  ]\"",
+      "  :row-key=\"${8:0}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrDataTable dont les lignes sont des tableaux de valeurs : row-key est alors l’index numérique de la colonne (:row-key=\"0\")"
+  },
+  "DsfrDataTable (tri côté serveur)": {
+    "scope": "html",
+    "prefix": "DsfrDataTable (tri côté serveur)",
+    "body": [
+      "<DsfrDataTable",
+      "  v-model:sorted-by=\"${1:sortedBy}\"",
+      "  v-model:sorted-desc=\"${2:sortedDesc}\"",
+      "  :title=\"${3:title}\"",
+      "  :headers-row=\"${4:headersRow}\"",
+      "  :rows=\"${5:rows}\"",
+      "  sortable-rows",
+      "  manual-sort",
+      "/>"
+    ],
+    "description": "Crée un DsfrDataTable dont le tri est délégué au parent (manual-sort) : surveiller sortedBy et sortedDesc pour recharger les lignes"
+  },
+  "DsfrDataTable (avec slot cell)": {
+    "scope": "html",
+    "prefix": "DsfrDataTable (avec slot cell)",
+    "body": [
+      "<DsfrDataTable",
+      "  :title=\"${1:title}\"",
+      "  :headers-row=\"${2:headersRow}\"",
+      "  :rows=\"${3:rows}\"",
+      ">",
+      "  <template #cell=\"{ colKey, cell, row, rowIndex }\">",
+      "    <template v-if=\"colKey === '${4:actions}'\">",
+      "      <DsfrButton",
+      "        :label=\"`${5:Modifier la ligne} \\${rowIndex + 1}`\"",
+      "        size=\"sm\"",
+      "        @click=\"${6:onEdit}(row)\"",
+      "      />",
+      "    </template>",
+      "    <template v-else>",
+      "      {{ cell }}",
+      "    </template>",
+      "  </template>",
+      "</DsfrDataTable>"
+    ],
+    "description": "Crée un DsfrDataTable avec des cellules personnalisées"
   },
   "DsfrErrorPage": {
     "scope": "html",
@@ -333,6 +509,93 @@
     ],
     "description": "Crée un DsfrFooter"
   },
+  "DsfrFooter (complet)": {
+    "scope": "html",
+    "prefix": "DsfrFooter (complet)",
+    "body": [
+      "<DsfrFooter",
+      "  a11y-compliance=\"${1|non conforme,partiellement conforme,totalement conforme|}\"",
+      "  a11y-compliance-link=\"${2:/accessibilite}\"",
+      "  legal-link=\"${3:/mentions-legales}\"",
+      "  personal-data-link=\"${4:/donnees-personnelles}\"",
+      "  cookies-link=\"${5:/cookies}\"",
+      "  home-link=\"${6:/}\"",
+      "  :logo-text=\"${7:logoText}\"",
+      "  :desc-text=\"${8:descText}\"",
+      "  :partners=\"{",
+      "    title: '${9:Nos partenaires}',",
+      "    mainPartner: { name: '${10:Partenaire principal}', href: '${11:https://example.com}', logo: '${12:/logo-principal.svg}' },",
+      "    subPartners: [],",
+      "  }\"",
+      "  :after-mandatory-links=\"[",
+      "    { label: '${13:Contact}', to: '${14:/contact}' },",
+      "  ]\"",
+      ">",
+      "  <template #footer-link-lists>",
+      "    <div class=\"fr-col-12 fr-col-sm-3 fr-col-md-2\">",
+      "      <DsfrFooterLinkList",
+      "        category-name=\"${15:Nom de la catégorie}\"",
+      "        :links=\"[",
+      "          { label: '${16:Lien}', to: '${17:/lien}' },",
+      "        ]\"",
+      "      />",
+      "    </div>",
+      "  </template>",
+      "</DsfrFooter>"
+    ],
+    "description": "Crée un DsfrFooter avec listes de liens, partenaires et liens obligatoires"
+  },
+  "DsfrFooterLink": {
+    "scope": "html",
+    "prefix": "DsfrFooterLink",
+    "body": [
+      "<DsfrFooterLink",
+      "  label=\"${1:label}\"",
+      "  to=\"${2:/lien}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrFooterLink (lien interne)"
+  },
+  "DsfrFooterLink (externe)": {
+    "scope": "html",
+    "prefix": "DsfrFooterLink (externe)",
+    "body": [
+      "<DsfrFooterLink",
+      "  label=\"${1:label}\"",
+      "  href=\"${2:https://example.com}\"",
+      "  target=\"_blank\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrFooterLink vers un site externe"
+  },
+  "DsfrFooterLinkList": {
+    "scope": "html",
+    "prefix": "DsfrFooterLinkList",
+    "body": [
+      "<DsfrFooterLinkList",
+      "  category-name=\"${1:Nom de la catégorie}\"",
+      "  :links=\"[",
+      "    { label: '${2:Lien 1}', to: '${3:/lien-1}' },",
+      "    { label: '${4:Lien 2}', to: '${5:/lien-2}' },",
+      "  ]\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrFooterLinkList"
+  },
+  "DsfrFooterPartners": {
+    "scope": "html",
+    "prefix": "DsfrFooterPartners",
+    "body": [
+      "<DsfrFooterPartners",
+      "  title=\"${1:Nos partenaires}\"",
+      "  :main-partner=\"{ name: '${2:Partenaire principal}', href: '${3:https://example.com}', logo: '${4:/logo-principal.svg}' }\"",
+      "  :sub-partners=\"[",
+      "    { name: '${5:Autre partenaire}', href: '${6:https://example.com}', logo: '${7:/logo-secondaire.svg}' },",
+      "  ]\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrFooterPartners"
+  },
   "DsfrFranceConnect": {
     "scope": "html",
     "prefix": "DsfrFranceConnect",
@@ -355,6 +618,59 @@
       "/>"
     ],
     "description": "Crée un DsfrHeader avec des liens rapides"
+  },
+  "DsfrHeader (simple)": {
+    "scope": "html",
+    "prefix": "DsfrHeader (simple)",
+    "body": [
+      "<DsfrHeader",
+      "  :service-title=\"${1:serviceTitle}\"",
+      "  :service-description=\"${2:serviceDescription}\"",
+      "  :logo-text=\"${3:logoText}\"",
+      "  home-to=\"${4:/}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrHeader simple"
+  },
+  "DsfrHeader (avec opérateur)": {
+    "scope": "html",
+    "prefix": "DsfrHeader (avec opérateur)",
+    "body": [
+      "<DsfrHeader",
+      "  :service-title=\"${1:serviceTitle}\"",
+      "  :service-description=\"${2:serviceDescription}\"",
+      "  :logo-text=\"${3:logoText}\"",
+      "  :operator-img-src=\"${4:operatorImgSrc}\"",
+      "  operator-img-alt=\"${5:Nom de l’opérateur}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrHeader avec le logo d’un opérateur"
+  },
+  "DsfrHeaderMenuLink": {
+    "scope": "html",
+    "prefix": "DsfrHeaderMenuLink",
+    "body": [
+      "<DsfrHeaderMenuLink",
+      "  label=\"${1:Se connecter}\"",
+      "  to=\"${2:/connexion}\"",
+      "  icon=\"${3:fr-icon-lock-line}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrHeaderMenuLink"
+  },
+  "DsfrHeaderMenuLinks": {
+    "scope": "html",
+    "prefix": "DsfrHeaderMenuLinks",
+    "body": [
+      "<DsfrHeaderMenuLinks",
+      "  :links=\"[",
+      "    { label: '${1:Se connecter}', to: '${2:/connexion}', icon: '${3:fr-icon-lock-line}' },",
+      "  ]\"",
+      "  nav-aria-label=\"${4:Menu secondaire}\"",
+      "  wrapper-tag=\"${5|nav,div|}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrHeaderMenuLinks"
   },
   "DsfrHeader avec recherche": {
     "scope": "html",
@@ -511,6 +827,97 @@
       "</DsfrModal>"
     ],
     "description": "Crée un DsfrModal avec son bouton d’ouverture et ses actions"
+  },
+  "DsfrModal (simple)": {
+    "scope": "html",
+    "prefix": "DsfrModal (simple)",
+    "body": [
+      "<DsfrButton",
+      "  ref=\"modalOrigin\"",
+      "  label=\"${1:Ouvrir la modale}\"",
+      "  @click=\"${2:opened} = true\"",
+      "/>",
+      "<DsfrModal",
+      "  :opened=\"${2:opened}\"",
+      "  :title=\"${3:title}\"",
+      "  :origin=\"\\$refs.modalOrigin\"",
+      "  @close=\"${2:opened} = false\"",
+      ">",
+      "  $4",
+      "</DsfrModal>"
+    ],
+    "description": "Crée un DsfrModal simple avec son bouton d’ouverture"
+  },
+  "DsfrModal (confirmation)": {
+    "scope": "html",
+    "prefix": "DsfrModal (confirmation)",
+    "body": [
+      "<DsfrButton",
+      "  ref=\"modalOrigin\"",
+      "  label=\"${1:Ouvrir la modale}\"",
+      "  @click=\"${2:opened} = true\"",
+      "/>",
+      "<DsfrModal",
+      "  :opened=\"${2:opened}\"",
+      "  :title=\"${3:title}\"",
+      "  :origin=\"\\$refs.modalOrigin\"",
+      "  :actions=\"[",
+      "    { label: '${4:Confirmer}', onClick: () => { ${5:onConfirm}(); ${2:opened} = false } },",
+      "    { label: '${6:Annuler}', secondary: true, onClick: () => { ${2:opened} = false } },",
+      "  ]\"",
+      "  disable-outside-interaction",
+      "  @close=\"${2:opened} = false\"",
+      ">",
+      "  $7",
+      "</DsfrModal>"
+    ],
+    "description": "Crée un DsfrModal de confirmation, qui ne se ferme pas au clic à l’extérieur"
+  },
+  "DsfrModal (alerte)": {
+    "scope": "html",
+    "prefix": "DsfrModal (alerte)",
+    "body": [
+      "<DsfrButton",
+      "  ref=\"modalOrigin\"",
+      "  label=\"${1:Ouvrir la modale}\"",
+      "  @click=\"${2:opened} = true\"",
+      "/>",
+      "<DsfrModal",
+      "  :opened=\"${2:opened}\"",
+      "  :title=\"${3:title}\"",
+      "  :origin=\"\\$refs.modalOrigin\"",
+      "  icon=\"${4:fr-icon-warning-line}\"",
+      "  :actions=\"[",
+      "    { label: '${5:J’ai compris}', onClick: () => { ${2:opened} = false } },",
+      "  ]\"",
+      "  is-alert",
+      "  @close=\"${2:opened} = false\"",
+      ">",
+      "  $6",
+      "</DsfrModal>"
+    ],
+    "description": "Crée un DsfrModal d’alerte (role=\"alertdialog\"), qui ne se ferme pas au clic à l’extérieur"
+  },
+  "DsfrModal (actions typées)": {
+    "scope": "html",
+    "prefix": "DsfrModal (actions typées)",
+    "body": [
+      "<DsfrButton",
+      "  ref=\"modalOrigin\"",
+      "  label=\"${1:Ouvrir la modale}\"",
+      "  @click=\"${2:opened} = true\"",
+      "/>",
+      "<DsfrModal",
+      "  :opened=\"${2:opened}\"",
+      "  :title=\"${3:title}\"",
+      "  :origin=\"\\$refs.modalOrigin\"",
+      "  :actions=\"${4:actions}\"",
+      "  @close=\"${2:opened} = false\"",
+      ">",
+      "  $5",
+      "</DsfrModal>"
+    ],
+    "description": "Crée un DsfrModal avec des actions définies dans le script (voir le snippet vd-modal-actions)"
   },
   "DsfrNavigation": {
     "scope": "html",
@@ -853,7 +1260,9 @@
       "<DsfrSideMenuLink",
       "  :active=\"${1:active}\"",
       "  :to=\"${2:to}\"",
-      "/>"
+      ">",
+      "  $3",
+      "</DsfrSideMenuLink>"
     ],
     "description": "Crée un DsfrSideMenuLink"
   },
@@ -862,8 +1271,9 @@
     "prefix": "DsfrSideMenuList",
     "body": [
       "<DsfrSideMenuList",
-      "  :menu-items=\"${1:menuItems}\"",
-      "  @toggle-expand=\"${2:toggleExpand}\"",
+      "  id=\"${1:side-menu-list}\"",
+      "  :menu-items=\"${2:menuItems}\"",
+      "  @toggle-expand=\"${3:toggleExpand(\\$event)}\"",
       "/>"
     ],
     "description": "Crée un DsfrSideMenuList"
@@ -922,7 +1332,7 @@
       "  :rows=\"${3:rows}\"",
       "/>"
     ],
-    "description": "Crée un DsfrTable"
+    "description": "Crée un DsfrTable (conservé pour compatibilité : préférer DsfrDataTable)"
   },
   "DsfrTableCell": {
     "scope": "html",
@@ -1006,21 +1416,154 @@
     ],
     "description": "Crée un DsfrTabs (v-model : index numérique de l’onglet actif)"
   },
+  "DsfrTabs (avec titres)": {
+    "scope": "html",
+    "prefix": "DsfrTabs (avec titres)",
+    "body": [
+      "<DsfrTabs",
+      "  v-model=\"${1:activeTab}\"",
+      "  tab-list-name=\"${2:Liste d’onglets}\"",
+      "  :tab-titles=\"[",
+      "    { title: '${3:Onglet 1}', tabId: '${4:tab-1}', panelId: '${5:panel-1}' },",
+      "    { title: '${6:Onglet 2}', tabId: '${7:tab-2}', panelId: '${8:panel-2}' },",
+      "  ]\"",
+      "  :tab-contents=\"['${9:Contenu 1}', '${10:Contenu 2}']\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrTabs avec ses titres et ses contenus"
+  },
+  "DsfrTabs (avec slot tab-items)": {
+    "scope": "html",
+    "prefix": "DsfrTabs (avec slot tab-items)",
+    "body": [
+      "<DsfrTabs",
+      "  v-model=\"${1:activeTab}\"",
+      "  tab-list-name=\"${2:Liste d’onglets}\"",
+      ">",
+      "  <template #tab-items>",
+      "    <DsfrTabItem",
+      "      v-for=\"(tab, index) in ${3:tabs}\"",
+      "      :key=\"tab.tabId\"",
+      "      :tab-id=\"tab.tabId\"",
+      "      :panel-id=\"tab.panelId\"",
+      "      @click=\"${1:activeTab} = index\"",
+      "      @next=\"${1:activeTab} = (index + 1) % ${3:tabs}.length\"",
+      "      @previous=\"${1:activeTab} = (index - 1 + ${3:tabs}.length) % ${3:tabs}.length\"",
+      "      @first=\"${1:activeTab} = 0\"",
+      "      @last=\"${1:activeTab} = ${3:tabs}.length - 1\"",
+      "    >",
+      "      {{ tab.title }}",
+      "    </DsfrTabItem>",
+      "  </template>",
+      "  <DsfrTabContent",
+      "    v-for=\"tab in ${3:tabs}\"",
+      "    :key=\"tab.panelId\"",
+      "    :tab-id=\"tab.tabId\"",
+      "    :panel-id=\"tab.panelId\"",
+      "  >",
+      "    {{ tab.content }}",
+      "  </DsfrTabContent>",
+      "</DsfrTabs>"
+    ],
+    "description": "Crée un DsfrTabs à partir d’un tableau d’onglets { tabId, panelId, title, content }"
+  },
+  "DsfrTabs (complet)": {
+    "scope": "html",
+    "prefix": "DsfrTabs (complet)",
+    "body": [
+      "<DsfrTabs",
+      "  v-model=\"${1:activeTab}\"",
+      "  tab-list-name=\"${2:Liste d’onglets}\"",
+      ">",
+      "  <template #tab-items>",
+      "    <DsfrTabItem",
+      "      tab-id=\"${3:tab-1}\"",
+      "      panel-id=\"${4:panel-1}\"",
+      "      @click=\"${1:activeTab} = 0\"",
+      "      @next=\"${1:activeTab} = 1\"",
+      "      @previous=\"${1:activeTab} = 1\"",
+      "      @first=\"${1:activeTab} = 0\"",
+      "      @last=\"${1:activeTab} = 1\"",
+      "    >",
+      "      ${5:Onglet 1}",
+      "    </DsfrTabItem>",
+      "    <DsfrTabItem",
+      "      tab-id=\"${6:tab-2}\"",
+      "      panel-id=\"${7:panel-2}\"",
+      "      @click=\"${1:activeTab} = 1\"",
+      "      @next=\"${1:activeTab} = 0\"",
+      "      @previous=\"${1:activeTab} = 0\"",
+      "      @first=\"${1:activeTab} = 0\"",
+      "      @last=\"${1:activeTab} = 1\"",
+      "    >",
+      "      ${8:Onglet 2}",
+      "    </DsfrTabItem>",
+      "  </template>",
+      "  <DsfrTabContent",
+      "    tab-id=\"${3:tab-1}\"",
+      "    panel-id=\"${4:panel-1}\"",
+      "  >",
+      "    $9",
+      "  </DsfrTabContent>",
+      "  <DsfrTabContent",
+      "    tab-id=\"${6:tab-2}\"",
+      "    panel-id=\"${7:panel-2}\"",
+      "  >",
+      "    $10",
+      "  </DsfrTabContent>",
+      "</DsfrTabs>"
+    ],
+    "description": "Crée un DsfrTabs complet avec DsfrTabItem et DsfrTabContent"
+  },
   "DsfrTag": {
     "scope": "html",
     "prefix": "DsfrTag",
     "body": [
       "<DsfrTag",
       "  :label=\"${1:label}\"",
-      "  :icon=\"${2:icon}\"",
-      "  :tag-name=\"${3:tagName}\"",
-      "  :icon-only=\"${4:iconOnly}\"",
-      "  :disabled=\"${5:disabled}\"",
-      "  :selected=\"${6:selected}\"",
-      "  :small=\"${7:small}\"",
+      "  :tag-name=\"${2:tagName}\"",
+      "  :small=\"${3:small}\"",
       "/>"
     ],
-    "description": "Crée un DsfrTag avec toutes les options disponibles"
+    "description": "Crée un DsfrTag"
+  },
+  "DsfrTag (avec icône)": {
+    "scope": "html",
+    "prefix": "DsfrTag (avec icône)",
+    "body": [
+      "<DsfrTag",
+      "  :label=\"${1:label}\"",
+      "  icon=\"${2:fr-icon-checkbox-circle-line}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrTag avec une icône"
+  },
+  "DsfrTag (désactivable)": {
+    "scope": "html",
+    "prefix": "DsfrTag (désactivable)",
+    "body": [
+      "<DsfrTag",
+      "  :label=\"${1:label}\"",
+      "  tag-name=\"button\"",
+      "  :disabled=\"${2:disabled}\"",
+      "  @click=\"${3:onClick()}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrTag cliquable qui peut être désactivé"
+  },
+  "DsfrTag (sélectionnable)": {
+    "scope": "html",
+    "prefix": "DsfrTag (sélectionnable)",
+    "body": [
+      "<DsfrTag",
+      "  :label=\"${1:label}\"",
+      "  :value=\"${2:value}\"",
+      "  :selected=\"${3:selected}\"",
+      "  selectable",
+      "  @select=\"${3:selected} = !${3:selected}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrTag sélectionnable"
   },
   "DsfrTags": {
     "scope": "html",
@@ -1032,6 +1575,20 @@
     ],
     "description": "Crée un DsfrTags"
   },
+  "DsfrTags (sélectionnables)": {
+    "scope": "html",
+    "prefix": "DsfrTags (sélectionnables)",
+    "body": [
+      "<DsfrTags",
+      "  v-model=\"${1:selectedTags}\"",
+      "  :tags=\"[",
+      "    { label: '${2:Tag 1}', value: '${3:tag-1}', selectable: true },",
+      "    { label: '${4:Tag 2}', value: '${5:tag-2}', selectable: true },",
+      "  ]\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrTags sélectionnable (v-model : tableau des valeurs sélectionnées)"
+  },
   "DsfrTile": {
     "scope": "html",
     "prefix": "DsfrTile",
@@ -1042,10 +1599,51 @@
       "  :img-src=\"${3:imgSrc}\"",
       "  :disabled=\"${4:disabled}\"",
       "  :to=\"${5:to}\"",
-      "  :title-tag=\"${6|h1,h2,h3,h4,h5,h6|}\"",
+      "  title-tag=\"${6|h1,h2,h3,h4,h5,h6|}\"",
       "/>"
     ],
     "description": "Crée un DsfrTile avec toutes les options"
+  },
+  "DsfrTile (verticale)": {
+    "scope": "html",
+    "prefix": "DsfrTile (verticale)",
+    "body": [
+      "<DsfrTile",
+      "  :title=\"${1:title}\"",
+      "  :description=\"${2:description}\"",
+      "  :img-src=\"${3:imgSrc}\"",
+      "  :to=\"${4:to}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrTile vertical (orientation par défaut)"
+  },
+  "DsfrTile (horizontale)": {
+    "scope": "html",
+    "prefix": "DsfrTile (horizontale)",
+    "body": [
+      "<DsfrTile",
+      "  :title=\"${1:title}\"",
+      "  :description=\"${2:description}\"",
+      "  :img-src=\"${3:imgSrc}\"",
+      "  :to=\"${4:to}\"",
+      "  horizontal",
+      "/>"
+    ],
+    "description": "Crée un DsfrTile horizontal"
+  },
+  "DsfrTile (téléchargement)": {
+    "scope": "html",
+    "prefix": "DsfrTile (téléchargement)",
+    "body": [
+      "<DsfrTile",
+      "  title=\"${1:Télécharger le document}\"",
+      "  :description=\"${2:description}\"",
+      "  details=\"${3:PDF – 61,88 ko}\"",
+      "  to=\"${4:https://example.com/document.pdf}\"",
+      "  download",
+      "/>"
+    ],
+    "description": "Crée un DsfrTile de téléchargement de fichier"
   },
   "DsfrTiles": {
     "scope": "html",
@@ -1054,6 +1652,19 @@
       "<DsfrTiles :tiles=\"${1:tiles}\" />"
     ],
     "description": "Crée un DsfrTiles"
+  },
+  "DsfrTiles (avec liste)": {
+    "scope": "html",
+    "prefix": "DsfrTiles (avec liste)",
+    "body": [
+      "<DsfrTiles",
+      "  :tiles=\"[",
+      "    { title: '${1:Tuile 1}', description: '${2:Description 1}', to: '${3:/tuile-1}' },",
+      "    { title: '${4:Tuile 2}', description: '${5:Description 2}', to: '${6:/tuile-2}' },",
+      "  ]\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrTiles avec sa liste de tuiles"
   },
   "DsfrToggleSwitch": {
     "scope": "html",
