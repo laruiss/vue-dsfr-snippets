@@ -3,29 +3,32 @@
     "scope": "html",
     "prefix": "DsfrAccordion",
     "body": [
-        "<DsfrAccordion",
-        "  :expanded-id=\"${1:expandedId}\"",
-        "  :title=\"${2:accordionTitle}\"",
-        ">",
-        "  $3",
-        "</DsfrAccordion>",
+      "<DsfrAccordion",
+      "  :title=\"${1:accordionTitle}\"",
+      ">",
+      "  $2",
+      "</DsfrAccordion>"
     ],
     "description": "Crée un DsfrAccordion"
   },
   "DsfrAccordionsGroup": {
+    "scope": "html",
     "prefix": "DsfrAccordionsGroup",
     "body": [
-        "<DsfrAccordionsGroup>",
-        "  <li>",
-        "    <DsfrAccordion",
-        "      :expanded-id=\"${1:expandedId}\"",
-        "      :title=\"${2:accordionTitle}\"",
-        "      @expand=\"expandedId = \\$event\"",
-        "    >",
-        "  </li>",
-        "</DsfrAccordionsGroup>",
+      "<DsfrAccordionsGroup v-model=\"${1:activeAccordion}\">",
+      "  <DsfrAccordion",
+      "    :title=\"${2:firstAccordionTitle}\"",
+      "  >",
+      "    $3",
+      "  </DsfrAccordion>",
+      "  <DsfrAccordion",
+      "    :title=\"${4:secondAccordionTitle}\"",
+      "  >",
+      "    $5",
+      "  </DsfrAccordion>",
+      "</DsfrAccordionsGroup>"
     ],
-    "description": "Crée un DsfrAccordionsGroup"
+    "description": "Crée un DsfrAccordionsGroup (v-model : index numérique de l’accordéon ouvert, -1 si aucun)"
   },
   "DsfrAlert": {
     "scope": "html",
@@ -38,7 +41,7 @@
         "  :closed=\"${4:!openAlert}\"",
         "  ${5:closeable}",
         "  @close=\"${6:closeAlert()}\"",
-        "/>",
+        "/>"
     ],
     "description": "Crée un DsfrAlert"
   },
@@ -49,7 +52,7 @@
       "<DsfrBackToTop",
       "  :label=\"${1:label}\"",
       "  :position=\"${2|'right','left'|}\"",
-      "/>",
+      "/>"
   ],
   "description": "Crée un bouton pour revenir en haut de la page"
 },
@@ -60,7 +63,7 @@
         "<DsfrBadge",
         "  :label=\"${1:label}\"",
         "  :type=\"${2|'success','error','new','info','warning'|}\"",
-        "/>",
+        "/>"
     ],
     "description": "Crée un DsfrBadge simple"
   },
@@ -73,8 +76,8 @@
         "  :type=\"${2|'success','error','new','info','warning'|}\"",
         "  ${3:no-icon}",
         "  ${4:small}",
-        "  ${6:ellipsis}",
-        "/>",
+        "  ${5:ellipsis}",
+        "/>"
     ],
     "description": "Crée un DsfrBadge complet"
   },
@@ -84,7 +87,7 @@
     "body": [
         "<DsfrBreadcrumb",
         "  :links=\"${1:links}\"",
-        "/>",
+        "/>"
     ],
     "description": "Crée un DsfrBreadcrumb"
   },
@@ -97,7 +100,7 @@
       "  :label=\"${2:buttonLabel}\"",
       "  ${3|secondary,tertiary|}",
       "  @click=\"${4:onClick()}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrButton"
   },
@@ -110,13 +113,13 @@
       "  :label=\"${2:buttonLabel}\"",
       "  :disabled=\"${3:buttonDisabled}\"",
       "  :icon=\"${4:iconName}\"",
-      "  :iconRight=\"${4:buttonIconRight}\"",
-      "  :iconOnly=\"${5:buttonIconOnly}\"",
-      "  :no-outline=\"${6:noOutline}\"",
-      "  size=\"${7|sm,md,lg|}\"",
-      "  ${8|secondary,tertiary|}",
-      "  @click=\"${9:onClick()}\"",
-      "/>",
+      "  :icon-right=\"${5:buttonIconRight}\"",
+      "  :icon-only=\"${6:buttonIconOnly}\"",
+      "  :no-outline=\"${7:noOutline}\"",
+      "  size=\"${8|sm,md,lg|}\"",
+      "  ${9|secondary,tertiary|}",
+      "  @click=\"${10:onClick()}\"",
+      "/>"
     ],
     "description": "Crée un DsfrButton avec toutes les options"
   },
@@ -129,7 +132,7 @@
       "  :label=\"${2:buttonLabel}\"",
       "  icon=\"${3:ri-save-line}\"",
       "  @click=\"${4:onClick()}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrButton avec une icône"
   },
@@ -140,9 +143,9 @@
       "<DsfrButton",
       "  type=\"${1|button,submit,reset|}\"",
       "  :label=\"${2:buttonLabel}\"",
-      "  :icon=\"{ name: \"${3:ri-refresh-line}\", animation: \"${4:spin}\" }\"",
+      "  :icon=\"{ name: '${3:ri-refresh-line}', animation: '${4:spin}' }\"",
       "  @click=\"${5:onClick()}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrButton avec une icône animée"
   },
@@ -154,8 +157,8 @@
       "  type=\"${1|button,submit,reset|}\"",
       "  :label=\"${2:buttonLabel}\"",
       "  no-outline",
-      "  @click=\"${4:onClick()}\"",
-      "/>",
+      "  @click=\"${3:onClick()}\"",
+      "/>"
     ],
     "description": "Crée un DsfrButton sans bordure"
   },
@@ -165,7 +168,7 @@
     "body": [
       "<DsfrButtonGroup",
       "  :buttons=\"${1:buttons}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrButtonGroup"
   },
@@ -178,7 +181,7 @@
       "  :content=\"${2:content}\"",
       "  :button=\"${3:button}\"",
       "  :icon=\"${4:icon}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrCallout"
   },
@@ -193,7 +196,7 @@
       "  :link=\"${4:link}\"",
       "  :alt-img=\"${5:altImg}\"",
       "  :img-src=\"${6:imgSrc}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrCard"
   },
@@ -202,12 +205,14 @@
     "prefix": "DsfrCheckbox",
     "body": [
       "<DsfrCheckbox",
-      "  :label=\"${1:label}\"",
-      "  :hint=\"${2:hint}\"",
-      "  :name=\"${3:name}\"",
-      "  :modelValue=\"${4:checked}\"",
-      "  @update:model-value=\"${5:updateChecked}(\\$event)\"",
-      "/>",
+      "  v-model=\"${1:checked}\"",
+      "  :name=\"${2:name}\"",
+      "  :value=\"${3:value}\"",
+      "  :label=\"${4:label}\"",
+      "  :hint=\"${5:hint}\"",
+      "  :error-message=\"${6:errorMessage}\"",
+      "  :valid-message=\"${7:validMessage}\"",
+      "/>"
     ],
     "description": "Crée un DsfrCheckbox"
   },
@@ -216,12 +221,18 @@
     "prefix": "DsfrCheckboxSet",
     "body": [
       "<DsfrCheckboxSet",
-      "  v-model=\"${1:selectedCheckbox}\"",
+      "  v-model=\"${1:selectedValues}\"",
       "  :legend=\"${2:legend}\"",
-      "  :options=\"${3:options}\"",
-      "/>",
+      "  :options=\"[",
+      "    { name: '${3:option-1}', value: '${4:value1}', label: '${5:Option 1}' },",
+      "    { name: '${6:option-2}', value: '${7:value2}', label: '${8:Option 2}' },",
+      "  ]\"",
+      "  :aria-invalid=\"${9:!!errorMessage}\"",
+      "  :error-message=\"${10:errorMessage}\"",
+      "  :valid-message=\"${11:validMessage}\"",
+      "/>"
     ],
-    "description": "Crée un DsfrCheckboxSet"
+    "description": "Crée un DsfrCheckboxSet (v-model : tableau des valeurs cochées)"
   },
   "DsfrConsent": {
     "scope": "html",
@@ -231,8 +242,8 @@
       "  :url=\"${1:url}\"",
       "  @accept-all=\"${2:onAcceptAll()}\"",
       "  @refuse-all=\"${3:onRefuseAll()}\"",
-      "  @customize=\"${3:onCustomize()}\"",
-      "/>",
+      "  @customize=\"${4:onCustomize()}\"",
+      "/>"
     ],
     "description": "Crée un DsfrConsent"
   },
@@ -241,12 +252,12 @@
     "prefix": "DsfrErrorPage",
     "body": [
       "<DsfrErrorPage",
-        ":title=\"${1:title}\"",
-        ":subtitle=\"${2:subtitle}\"",
-        ":description=\"${3:description}\"",
-        ":help=\"${4:help}\"",
-        ":buttons=\"${4:buttons}\"",
-      "/>",
+      "  :title=\"${1:title}\"",
+      "  :subtitle=\"${2:subtitle}\"",
+      "  :description=\"${3:description}\"",
+      "  :help=\"${4:help}\"",
+      "  :buttons=\"${5:buttons}\"",
+      "/>"
     ],
     "description": "Crée un DsfrErrorPage"
   },
@@ -260,7 +271,7 @@
       "  :legend-class=\"${3:legendClass}\"",
       "  :hint-class=\"${4:hintClass}\"",
       "  :legend-id=\"${5:legendId}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrFieldset"
   },
@@ -269,16 +280,14 @@
     "prefix": "DsfrFileDownload",
     "body": [
       "<DsfrFileDownload",
-      "  :format=\"${1:format}\"",
-      "  :size=\"${2:size}\"",
-      "  :href=\"${3:href}\"",
-      "  :download=\"${4:download}\"",
-      "  :block=\"${5:block}\"",
-      "  :description=\"${6:description}\"",
-      "  :title=\"${7:title}\"",
-      "/>",
+      "  :title=\"${1:title}\"",
+      "  :format=\"${2:format}\"",
+      "  :size=\"${3:size}\"",
+      "  :href=\"${4:href}\"",
+      "  :download=\"${5:download}\"",
+      "/>"
     ],
-    "description": "Crée un DsfrFileUpload"
+    "description": "Crée un DsfrFileDownload"
   },
   "DsfrFileUpload": {
     "scope": "html",
@@ -287,7 +296,10 @@
       "<DsfrFileUpload",
       "  :label=\"${1:label}\"",
       "  :hint=\"${2:hint}\"",
-      "/>",
+      "  :error=\"${3:errorMessage}\"",
+      "  :valid-message=\"${4:validMessage}\"",
+      "  @change=\"${5:onChange(\\$event)}\"",
+      "/>"
     ],
     "description": "Crée un DsfrFileUpload"
   },
@@ -298,7 +310,7 @@
       "<DsfrFollow",
       "  :networks=\"${1:networks}\"",
       "  :newsletter-data=\"${2:newsletterData}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrFollow"
   },
@@ -317,7 +329,7 @@
       "  :home-link=\"${8:homeLink}\"",
       "  :partners=\"${9:partners}\"",
       "  :ecosystem-links=\"${10:ecosystemLinks}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrFooter"
   },
@@ -325,7 +337,7 @@
     "scope": "html",
     "prefix": "DsfrFranceConnect",
     "body": [
-      "<DsfrFranceConnect ${1:secure} />",
+      "<DsfrFranceConnect ${1:secure} />"
     ],
     "description": "Crée un DsfrFranceConnect"
   },
@@ -337,11 +349,30 @@
       "  :service-title=\"${1:serviceTitle}\"",
       "  :service-description=\"${2:serviceDescription}\"",
       "  :logo-text=\"${3:logoText}\"",
-      "  :quick-links=\"${4:quickLinks}\"",
-      "  ${5:show-search}",
-      "/>",
+      "  :quick-links=\"[",
+      "    { label: '${4:Se connecter}', to: '${5:/connexion}', icon: '${6:fr-icon-lock-line}' },",
+      "  ]\"",
+      "/>"
     ],
-    "description": "Crée un DsfrHeader"
+    "description": "Crée un DsfrHeader avec des liens rapides"
+  },
+  "DsfrHeader avec recherche": {
+    "scope": "html",
+    "prefix": "DsfrHeader (avec recherche)",
+    "body": [
+      "<DsfrHeader",
+      "  v-model=\"${7:searchQuery}\"",
+      "  :service-title=\"${1:serviceTitle}\"",
+      "  :service-description=\"${2:serviceDescription}\"",
+      "  :logo-text=\"${3:logoText}\"",
+      "  :quick-links=\"[",
+      "    { label: '${4:Se connecter}', to: '${5:/connexion}', icon: '${6:fr-icon-lock-line}' },",
+      "  ]\"",
+      "  show-search",
+      "  @search=\"${8:onSearch(\\$event)}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrHeader avec des liens rapides et une barre de recherche"
   },
   "DsfrHighlight": {
     "scope": "html",
@@ -349,7 +380,7 @@
     "body": [
       "<DsfrHighlight",
       "  :text=\"${1:text}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrHighlight"
   },
@@ -359,11 +390,13 @@
     "body": [
       "<DsfrInput",
       "  v-model=\"${1:inputValue}\"",
-      "  type=\"${2:inputType}\"",
+      "  type=\"${2|text,email,password,tel,url,number,date|}\"",
       "  :label=\"${3:inputLabel}\"",
       "  ${4:label-visible}",
       "  :placeholder=\"${5:inputPlaceholder}\"",
-      "/>",
+      "  :is-invalid=\"${6:isInvalid}\"",
+      "  :is-valid=\"${7:isValid}\"",
+      "/>"
     ],
     "description": "Crée un DsfrInput"
   },
@@ -373,16 +406,65 @@
     "body": [
       "<DsfrInputGroup",
       "  v-model=\"${1:inputValue}\"",
-      "  type=\"${2:inputType}\"",
+      "  type=\"${2|text,email,password,tel,url,number,date|}\"",
       "  :label=\"${3:inputLabel}\"",
       "  :hint=\"${4:inputHint}\"",
       "  ${5:label-visible}",
       "  :placeholder=\"${6:inputPlaceholder}\"",
-      "  :validMessage=\"${7:validMessage}\"",
-      "  :errorMessage=\"${8:errorMessage}\"",
-      "/>",
+      "  :error-message=\"${7:errorMessage}\"",
+      "  :valid-message=\"${8:validMessage}\"",
+      "/>"
     ],
     "description": "Crée un DsfrInputGroup"
+  },
+  "DsfrInputGroup valide": {
+    "scope": "html",
+    "prefix": "DsfrInputGroup (valide)",
+    "body": [
+      "<DsfrInputGroup",
+      "  v-model=\"${1:inputValue}\"",
+      "  type=\"${2|text,email,password,tel,url,number,date|}\"",
+      "  :label=\"${3:inputLabel}\"",
+      "  :hint=\"${4:inputHint}\"",
+      "  ${5:label-visible}",
+      "  :placeholder=\"${6:inputPlaceholder}\"",
+      "  :valid-message=\"${7:validMessage}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrInputGroup avec un message de succès"
+  },
+  "DsfrInputGroup invalide": {
+    "scope": "html",
+    "prefix": "DsfrInputGroup (invalide)",
+    "body": [
+      "<DsfrInputGroup",
+      "  v-model=\"${1:inputValue}\"",
+      "  type=\"${2|text,email,password,tel,url,number,date|}\"",
+      "  :label=\"${3:inputLabel}\"",
+      "  :hint=\"${4:inputHint}\"",
+      "  ${5:label-visible}",
+      "  :placeholder=\"${6:inputPlaceholder}\"",
+      "  :error-message=\"${7:errorMessage}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrInputGroup avec un message d’erreur (aria-invalid est géré par le composant)"
+  },
+  "DsfrInputGroup obligatoire": {
+    "scope": "html",
+    "prefix": "DsfrInputGroup (obligatoire)",
+    "body": [
+      "<DsfrInputGroup",
+      "  v-model=\"${1:inputValue}\"",
+      "  type=\"${2|text,email,password,tel,url,number,date|}\"",
+      "  :label=\"${3:inputLabel}\"",
+      "  :hint=\"${4:inputHint}\"",
+      "  ${5:label-visible}",
+      "  :placeholder=\"${6:inputPlaceholder}\"",
+      "  required",
+      "  :error-message=\"${7:errorMessage}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrInputGroup obligatoire"
   },
   "DsfrLanguageSelector": {
     "scope": "html",
@@ -390,9 +472,9 @@
     "body": [
       "<DsfrLanguageSelector",
       "  :languages=\"${1:languages}\"",
-      "  :currentLanguage=\"${2:currentLanguage}\"",
+      "  :current-language=\"${2:currentLanguage}\"",
       "  @select=\"${3:currentLanguage} = \\$event.codeIso\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrLanguageSelector"
   },
@@ -402,7 +484,7 @@
     "body": [
       "<DsfrLogo",
       "  logo-text=\"$1\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrLogo"
   },
@@ -411,19 +493,24 @@
     "prefix": "DsfrModal",
     "body": [
       "<DsfrButton",
-      "  label=\"${1:Ouvre la modale}\"",
       "  ref=\"modalOrigin\"",
-      "  @click=\"${2:open()}\"",
+      "  label=\"${1:Ouvrir la modale}\"",
+      "  @click=\"${2:opened} = true\"",
       "/>",
       "<DsfrModal",
-      "  :opened=\"${3:opened}\"",
-      "  :title=\"${4:title}\"",
+      "  :opened=\"${2:opened}\"",
+      "  :title=\"${3:title}\"",
       "  :origin=\"\\$refs.modalOrigin\"",
+      "  :actions=\"[",
+      "    { label: '${4:Valider}', onClick: ${5:onConfirm} },",
+      "    { label: '${6:Annuler}', secondary: true, onClick: () => { ${2:opened} = false } },",
+      "  ]\"",
+      "  @close=\"${2:opened} = false\"",
       ">",
-      "  $5",
-      "</DsfrModal>",
+      "  $7",
+      "</DsfrModal>"
     ],
-    "description": "Crée un DsfrModal"
+    "description": "Crée un DsfrModal avec son bouton d’ouverture et ses actions"
   },
   "DsfrNavigation": {
     "scope": "html",
@@ -431,7 +518,7 @@
     "body": [
       "<DsfrNavigation",
       "  :nav-items=\"${1:navItems}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrNavigation"
   },
@@ -441,7 +528,7 @@
     "body": [
       "<DsfrNavigationItem :active=\"${1:active}\">",
       "  $2",
-      "</DsfrNavigationItem>",
+      "</DsfrNavigationItem>"
     ],
     "description": "Crée un DsfrNavigationItem"
   },
@@ -455,10 +542,10 @@
       "  :link=\"${3:link}\"",
       "  :menus=\"${4:menus}\"",
       "  :expanded-id=\"${5:expandedId}\"",
-      "  :@click=\"${6:toggle(\\$event)}\"",
+      "  @toggle-id=\"${6:toggle(\\$event)}\"",
       ">",
       "  $7",
-      "</DsfrNavigationMegaMenu>",
+      "</DsfrNavigationMegaMenu>"
     ],
     "description": "Crée un DsfrNavigationMegaMenu"
   },
@@ -469,7 +556,7 @@
       "<DsfrNavigationMegaMenuCategory",
       "  :title=\"${1:title}\"",
       "  :links=\"${2:links}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrNavigationMegaMenuCategory"
   },
@@ -481,8 +568,8 @@
       "  :title=\"${1:title}\"",
       "  :links=\"${2:links}\"",
       "  :expanded-id=\"${3:expandedId}\"",
-      "  :@click=\"${4:toggle(\\$event)}\"",
-      "/>",
+      "  @toggle-id=\"${4:toggle(\\$event)}\"",
+      "/>"
     ],
     "description": "Crée un DsfrNavigationMenu"
   },
@@ -493,7 +580,7 @@
       "<DsfrNavigationMenuItem",
       "  :active=\"${1:active}\"",
       ">",
-      "</DsfrNavigationMenuItem>",
+      "</DsfrNavigationMenuItem>"
     ],
     "description": "Crée un DsfrNavigationMenuItem"
   },
@@ -504,7 +591,7 @@
       "<DsfrNavigationMenuLink",
       "  :to=\"${1:to}\"",
       "  :text=\"${2:text}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrNavigationMenuLink"
   },
@@ -513,13 +600,33 @@
     "prefix": "DsfrNotice",
     "body": [
       "<DsfrNotice",
-        "v-if=\"!${1:closed}\"",
-        ":title=\"${2:title}\"",
-        ":closeable=\"${3:closeable}\"",
-        "@close=\"${4:close}()\"",
-      "/>",
+      "  v-if=\"!${1:closed}\"",
+      "  :title=\"${2:title}\"",
+      "  :desc=\"${3:desc}\"",
+      "  type=\"${4|info,warning,alert,weather-orange,weather-red,weather-purple,witness,kidnapping,attack,cyberattack|}\"",
+      "  :closeable=\"${5:closeable}\"",
+      "  @close=\"${6:close()}\"",
+      "/>"
     ],
     "description": "Crée un DsfrNotice"
+  },
+  "DsfrNotice avec slots": {
+    "scope": "html",
+    "prefix": "DsfrNotice (avec slots)",
+    "body": [
+      "<DsfrNotice",
+      "  v-if=\"!${1:closed}\"",
+      "  type=\"${2|info,warning,alert,weather-orange,weather-red,weather-purple,witness,kidnapping,attack,cyberattack|}\"",
+      "  :closeable=\"${3:closeable}\"",
+      "  @close=\"${4:close()}\"",
+      ">",
+      "  ${5:Titre}",
+      "  <template #desc>",
+      "    ${6:Description}",
+      "  </template>",
+      "</DsfrNotice>"
+    ],
+    "description": "Crée un DsfrNotice avec les slots default (titre) et desc"
   },
   "DsfrNewsLetter": {
     "scope": "html",
@@ -529,12 +636,12 @@
       "  v-model:email=\"${1:email}\"",
       "  :title=\"${2:title}\"",
       "  :description=\"${3:description}\"",
-      "  :labelEmail=\"${4:labelEmail}\"",
-      "  :inputTitle=\"${5:inputTitle}\"",
+      "  :label-email=\"${4:labelEmail}\"",
+      "  :input-title=\"${5:inputTitle}\"",
       "  :placeholder=\"${6:placeholder}\"",
-      "  :hintText=\"${7:hintText}\"",
-      "  :buttonText=\"${8:buttonText}\"",
-      "/>",
+      "  :hint-text=\"${7:hintText}\"",
+      "  :button-text=\"${8:buttonText}\"",
+      "/>"
     ],
     "description": "Crée un DsfrNewsLetter"
   },
@@ -544,7 +651,7 @@
     "body": [
       "<DsfrSocialNetworks",
       "  :networks=\"${1:networks}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrSocialNetworks"
   },
@@ -557,7 +664,7 @@
       "  :alt=\"${2:alt}\"",
       "  :title=\"${3:title}\"",
       "  :legend=\"${4:legend}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrPicture"
   },
@@ -568,7 +675,7 @@
       "<DsfrVideo",
       "  :src=\"${1:src}\"",
       "  :legend=\"${2:legend}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrVideo"
   },
@@ -579,7 +686,7 @@
       "<DsfrPagination",
       "  :pages=\"${1:pages}\"",
       "  v-model:current-page=\"${2:currentPage}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrPagination"
   },
@@ -591,11 +698,10 @@
       "  :quote=\"${1:quote}\"",
       "  :author=\"${2:author}\"",
       "  :details=\"${3:details}\"",
-      "  :illustration=\"${4:illustration}\"",
-      "  :source=\"${5:source}\"",
-      "  :sourceUrl=\"${6:sourceUrl}\"",
-      "  :quoteImage=\"${7:quoteImage}\"",
-      "/>",
+      "  :source=\"${4:source}\"",
+      "  :source-url=\"${5:sourceUrl}\"",
+      "  :quote-image=\"${6:quoteImage}\"",
+      "/>"
     ],
     "description": "Crée un DsfrQuote"
   },
@@ -610,7 +716,7 @@
       "  :value=\"${4:value}\"",
       "  :model-value=\"${5:modelValue}\"",
       "  @update:model-value=\"${6:updateCheckedValue(\\$event)}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrRadioButton"
   },
@@ -619,12 +725,17 @@
     "prefix": "DsfrRadioButtonSet",
     "body": [
       "<DsfrRadioButtonSet",
-      "  v-model=\"${1:modelValue}\"",
+      "  v-model=\"${1:selectedValue}\"",
       "  :legend=\"${2:legend}\"",
-      "  name=\"${2:radio-set}\"",
-      "  :options=\"${4:options}\"",
-      "  @update:model-value=\"${5:updateCheckedValue(\\$event)}\"",
-      "/>",
+      "  name=\"${3:radio-set}\"",
+      "  :options=\"[",
+      "    { value: '${4:value1}', label: '${5:Option 1}' },",
+      "    { value: '${6:value2}', label: '${7:Option 2}' },",
+      "  ]\"",
+      "  :aria-invalid=\"${8:!!errorMessage}\"",
+      "  :error-message=\"${9:errorMessage}\"",
+      "  :valid-message=\"${10:validMessage}\"",
+      "/>"
     ],
     "description": "Crée un DsfrRadioButtonSet"
   },
@@ -633,26 +744,67 @@
     "prefix": "DsfrSearchBar",
     "body": [
       "<DsfrSearchBar",
-      "  v-model=\"${1:modelValue}\"",
+      "  v-model=\"${1:searchQuery}\"",
       "  :label=\"${2:label}\"",
       "  :placeholder=\"${3:placeholder}\"",
-      "  ${4:label-visible}",
-      "  :button-text=\"${5:buttonText}\"",
-      "/>",
+      "  :button-text=\"${4:buttonText}\"",
+      "  @search=\"${5:onSearch(\\$event)}\"",
+      "/>"
     ],
     "description": "Crée un DsfrSearchBar"
+  },
+  "DsfrSearchBar accessible": {
+    "scope": "html",
+    "prefix": "DsfrSearchBar (accessible)",
+    "body": [
+      "<DsfrSearchBar",
+      "  v-model=\"${1:searchQuery}\"",
+      "  label=\"${2:Rechercher sur le site}\"",
+      "  placeholder=\"${3:Rechercher}\"",
+      "  button-text=\"${4:Rechercher}\"",
+      "  @search=\"${5:onSearch(\\$event)}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrSearchBar avec un label et un texte de bouton explicites"
   },
   "DsfrSelect": {
     "scope": "html",
     "prefix": "DsfrSelect",
     "body": [
       "<DsfrSelect",
-      "  v-model=\"${1:modelValue}\"",
+      "  v-model=\"${1:selectedValue}\"",
       "  :label=\"${2:label}\"",
-      "  :options=\"${3:options}\"",
-      "/>",
+      "  :hint=\"${3:hint}\"",
+      "  :options=\"${4:options}\"",
+      "  :error-message=\"${5:errorMessage}\"",
+      "  :success-message=\"${6:successMessage}\"",
+      "/>"
     ],
     "description": "Crée un DsfrSelect"
+  },
+  "DsfrSelect avec groupes": {
+    "scope": "html",
+    "prefix": "DsfrSelect (avec groupes d’options)",
+    "body": [
+      "<DsfrSelect",
+      "  v-model=\"${1:selectedValue}\"",
+      "  :label=\"${2:label}\"",
+      "  :hint=\"${3:hint}\"",
+      "  :option-groups=\"[",
+      "    {",
+      "      label: '${4:Groupe 1}',",
+      "      options: [{ value: '${5:value1}', text: '${6:Option 1}' }],",
+      "    },",
+      "    {",
+      "      label: '${7:Groupe 2}',",
+      "      options: [{ value: '${8:value2}', text: '${9:Option 2}' }],",
+      "    },",
+      "  ]\"",
+      "  :error-message=\"${10:errorMessage}\"",
+      "  :success-message=\"${11:successMessage}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrSelect avec des groupes d’options"
   },
   "DsfrShare": {
     "scope": "html",
@@ -663,7 +815,7 @@
       "  :networks=\"${2:networks}\"",
       "  :mail=\"${3:mail}\"",
       "  :copy-label=\"${4:copyLabel}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrShare"
   },
@@ -676,7 +828,7 @@
       "  :button-label=\"${2:buttonLabel}\"",
       "  :menu-items=\"${3:menuItems}\"",
       "  @toggle-expand=\"${4:toggleExpand(\\$event)}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrSideMenu"
   },
@@ -686,10 +838,11 @@
     "body": [
       "<DsfrSideMenuButton",
       "  :expanded=\"${1:expanded}\"",
-      "  :button-label=\"${2:buttonLabel}\"",
-      "  :control-id=\"${3:controlId}\"",
-      "  @toggle-expand=\"${4:toggleExpand(\\$event)}\"",
-      "/>",
+      "  :control-id=\"${2:controlId}\"",
+      "  @toggle-expand=\"${3:toggleExpand(\\$event)}\"",
+      ">",
+      "  ${4:buttonLabel}",
+      "</DsfrSideMenuButton>"
     ],
     "description": "Crée un DsfrSideMenuButton"
   },
@@ -700,7 +853,7 @@
       "<DsfrSideMenuLink",
       "  :active=\"${1:active}\"",
       "  :to=\"${2:to}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrSideMenuLink"
   },
@@ -711,7 +864,7 @@
       "<DsfrSideMenuList",
       "  :menu-items=\"${1:menuItems}\"",
       "  @toggle-expand=\"${2:toggleExpand}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrSideMenuList"
   },
@@ -723,7 +876,7 @@
       "  :active=\"${1:active}\"",
       ">",
       "  $2",
-      "</DsfrSideMenuListItem>",
+      "</DsfrSideMenuListItem>"
     ],
     "description": "Crée un DsfrSideMenuListItem"
   },
@@ -733,7 +886,7 @@
     "body": [
       "<DsfrSkipLinks",
       "  :links=\"${1:links}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrSkipLinks"
   },
@@ -743,8 +896,8 @@
     "body": [
       "<DsfrStepper",
       "  :steps=\"${1:steps}\"",
-      "  :currentStep=\"${2:currentStep}\"",
-      "/>",
+      "  :current-step=\"${2:currentStep}\"",
+      "/>"
     ],
     "description": "Crée un DsfrStepper"
   },
@@ -753,10 +906,9 @@
     "prefix": "DsfrSummary",
     "body": [
       "<DsfrSummary",
-      "  :dark=\"${1:dark}\"",
-      "  :title=\"${2:title}\"",
-      "  :anchors=\"${3:anchors}\"",
-      "/>",
+      "  :title=\"${1:title}\"",
+      "  :anchors=\"${2:anchors}\"",
+      "/>"
     ],
     "description": "Crée un DsfrSummary"
   },
@@ -768,7 +920,7 @@
       "  :title=\"${1:title}\"",
       "  :headers=\"${2:headers}\"",
       "  :rows=\"${3:rows}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrTable"
   },
@@ -778,7 +930,7 @@
     "body": [
       "<DsfrTableCell",
       "  :field=\"${1:field}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrTableCell"
   },
@@ -789,7 +941,7 @@
       "<DsfrTableHeader",
       "  :header=\"${1:header}\"",
       "  :header-attrs=\"${2:headerAttrs}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrTableHeader"
   },
@@ -799,7 +951,7 @@
     "body": [
       "<DsfrTableHeaders",
       "  :headers=\"${1:headers}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrTableHeaders"
   },
@@ -809,7 +961,7 @@
     "body": [
       "<DsfrTableRow",
       "  :row-data=\"${1:rowData}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrTableRow"
   },
@@ -818,15 +970,13 @@
     "prefix": "DsfrTabContent",
     "body": [
       "<DsfrTabContent",
-      "  :panel-id=\"${1:panelId}\"",
-      "  :tab-id=\"${2:tabId}\"",
-      "  :selected=\"${3:selected}\"",
-      "  :asc=\"${4:asc}\"",
+      "  :tab-id=\"${1:tabId}\"",
+      "  :panel-id=\"${2:panelId}\"",
       ">",
-      "  $5",
-      "</DsfrTabContent>",
+      "  $3",
+      "</DsfrTabContent>"
     ],
-    "description": "Crée un DsfrTabContent"
+    "description": "Crée un DsfrTabContent (à utiliser dans un DsfrTabs)"
   },
   "DsfrTabItem": {
     "scope": "html",
@@ -835,25 +985,26 @@
       "<DsfrTabItem",
       "  :tab-id=\"${1:tabId}\"",
       "  :panel-id=\"${2:panelId}\"",
-      "  :selected=\"${3:selected}\"",
-      "  :icon=\"${4:icon}\"",
+      "  :icon=\"${3:icon}\"",
+      "  @click=\"${4:activeTab} = ${5:0}\"",
       ">",
-      "  $5",
-      "</DsfrTabItem>",
+      "  $6",
+      "</DsfrTabItem>"
     ],
-    "description": "Crée un DsfrTabItem"
+    "description": "Crée un DsfrTabItem (à utiliser dans le slot tab-items d’un DsfrTabs)"
   },
   "DsfrTabs": {
     "scope": "html",
     "prefix": "DsfrTabs",
     "body": [
       "<DsfrTabs",
-      "  :tab-list-name=\"${1:tabListName}\"",
-      "  :tab-titles=\"${2:tabTitles}\"",
-      "  :tab-contents=\"${3:tabContents}\"",
-      "/>",
+      "  v-model=\"${1:activeTab}\"",
+      "  :tab-list-name=\"${2:tabListName}\"",
+      "  :tab-titles=\"${3:tabTitles}\"",
+      "  :tab-contents=\"${4:tabContents}\"",
+      "/>"
     ],
-    "description": "Crée un DsfrTabs"
+    "description": "Crée un DsfrTabs (v-model : index numérique de l’onglet actif)"
   },
   "DsfrTag": {
     "scope": "html",
@@ -867,7 +1018,7 @@
       "  :disabled=\"${5:disabled}\"",
       "  :selected=\"${6:selected}\"",
       "  :small=\"${7:small}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrTag avec toutes les options disponibles"
   },
@@ -877,7 +1028,7 @@
     "body": [
       "<DsfrTags",
       "  :tags=\"${1:tags}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrTags"
   },
@@ -891,9 +1042,8 @@
       "  :img-src=\"${3:imgSrc}\"",
       "  :disabled=\"${4:disabled}\"",
       "  :to=\"${5:to}\"",
-      "  :rows=\"${6:rows}\"",
-      "  :title-tag=\"${7|h1,h2,h3,h4,h5,h6|}\"",
-      "/>",
+      "  :title-tag=\"${6|h1,h2,h3,h4,h5,h6|}\"",
+      "/>"
     ],
     "description": "Crée un DsfrTile avec toutes les options"
   },
@@ -901,7 +1051,7 @@
     "scope": "html",
     "prefix": "DsfrTiles",
     "body": [
-      "<DsfrTiles :tiles=\"${1:tiles}\" />",
+      "<DsfrTiles :tiles=\"${1:tiles}\" />"
     ],
     "description": "Crée un DsfrTiles"
   },
@@ -913,7 +1063,10 @@
       "  v-model=\"${1:modelValue}\"",
       "  :label=\"${2:label}\"",
       "  :hint=\"${3:hint}\"",
-      "/>",
+      "  :status=\"${4|undefined,'valid','error'|}\"",
+      "  :error-message=\"${5:errorMessage}\"",
+      "  :valid-message=\"${6:validMessage}\"",
+      "/>"
     ],
     "description": "Crée un DsfrToggleSwitch"
   },
@@ -924,8 +1077,8 @@
       "<DsfrTranscription",
       "  :title=\"${1:title}\"",
       "  :content=\"${2:content}\"",
-      "/>",
+      "/>"
     ],
     "description": "Crée un DsfrTranscription"
-  },
+  }
 }

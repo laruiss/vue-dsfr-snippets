@@ -11,7 +11,7 @@
       "    codeIso: '${1}',",
       "    label: '${2}',",
       "  },",
-      "],",
+      "]"
     ],
     "description": "Create a new array of languages for the `languages` prop of <DsfrLanguageSelector />"
   },
@@ -21,7 +21,7 @@
       "import { useScheme } from '@gouvminint/vue-dsfr",
       "",
       "const { theme, scheme, setScheme } = useScheme()"
-    ],
+    ]
   },
   "vd-minimal-css": {
     "prefix": "vd-minimal-css",
@@ -33,7 +33,7 @@
       "import '@gouvminint/vue-dsfr/styles'",
       "",
       "import '@gouvfr/dsfr/dist/scheme/scheme.min.css'             // Facultatif : Si les thèmes sont utilisés (thème sombre, thème clair)",
-      "import '@gouvfr/dsfr/dist/utility/icons/icons.min.css'       // Facultatif : Si des icônes sont utilisées avec les classes \"fr-icon-...\"",
-    ],
+      "import '@gouvfr/dsfr/dist/utility/icons/icons.min.css'       // Facultatif : Si des icônes sont utilisées avec les classes \"fr-icon-...\""
+    ]
   }
 }
