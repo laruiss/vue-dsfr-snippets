@@ -42,5 +42,11 @@
         "path": "./snippets/vue-dsfr-script.code-snippets"
       }
     ]
+  },
+  "scripts": {
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
   }
 }

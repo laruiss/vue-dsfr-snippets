@@ -1,7 +1,5 @@
 # Change Log
 
-## [Unreleased]
-
 ## [1.2.0] - 2023-11-27
 
 - ajout du snippet pour le nouveau composant DsfrBackToTop
