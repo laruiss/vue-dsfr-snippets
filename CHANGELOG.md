@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- aligne les snippets existants sur l’API de VueDsfr 9.4.1 (onglets, accordéons, modale, bandeau, en-tête, formulaires…)
+- ajoute des variantes pour DsfrInputGroup, DsfrSelect, DsfrSearchBar, DsfrHeader et DsfrNotice
+- retire les props supprimées de VueDsfr et passe les noms de props en kebab-case
+- corrige les placeholders en double et rend les fichiers de snippets conformes à JSON strict
+
 ## [1.2.0] - 2023-11-27
 
 - ajout du snippet pour le nouveau composant DsfrBackToTop
