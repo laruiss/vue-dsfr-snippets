@@ -289,6 +289,16 @@
     ],
     "description": "Crée un DsfrCard avec des détails et leurs icônes, en début et en fin de carte"
   },
+  "DsfrCardDetail": {
+    "scope": "html",
+    "prefix": "DsfrCardDetail",
+    "body": [
+      "<DsfrCardDetail icon=\"${1:fr-icon-information-line}\">",
+      "  ${2:Détail}",
+      "</DsfrCardDetail>"
+    ],
+    "description": "Crée un DsfrCardDetail"
+  },
   "DsfrCheckbox": {
     "scope": "html",
     "prefix": "DsfrCheckbox",
@@ -335,6 +345,26 @@
       "/>"
     ],
     "description": "Crée un DsfrConsent"
+  },
+  "DsfrContainer": {
+    "scope": "html",
+    "prefix": "DsfrContainer",
+    "body": [
+      "<DsfrContainer>",
+      "  $1",
+      "</DsfrContainer>"
+    ],
+    "description": "Crée un DsfrContainer"
+  },
+  "DsfrContainer (fluide)": {
+    "scope": "html",
+    "prefix": "DsfrContainer (fluide)",
+    "body": [
+      "<DsfrContainer fluid>",
+      "  $1",
+      "</DsfrContainer>"
+    ],
+    "description": "Crée un DsfrContainer fluide, sans marges latérales ni largeur maximale"
   },
   "DsfrDataTable": {
     "scope": "html",
@@ -423,6 +453,29 @@
     ],
     "description": "Crée un DsfrDataTable avec des cellules personnalisées"
   },
+  "DsfrDataTable (complet)": {
+    "scope": "html",
+    "prefix": "DsfrDataTable (complet)",
+    "body": [
+      "<DsfrDataTable",
+      "  v-model:selection=\"${1:selection}\"",
+      "  v-model:current-page=\"${2:currentPage}\"",
+      "  v-model:rows-per-page=\"${3:rowsPerPage}\"",
+      "  :title=\"${4:title}\"",
+      "  :headers-row=\"[",
+      "    { key: '${5:id}', label: '${6:Identifiant}' },",
+      "    { key: '${7:name}', label: '${8:Nom}' },",
+      "  ]\"",
+      "  :rows=\"${9:rows}\"",
+      "  row-key=\"${5:id}\"",
+      "  :pagination-options=\"[5, 10, 20]\"",
+      "  selectable-rows",
+      "  sortable-rows",
+      "  pagination",
+      "/>"
+    ],
+    "description": "Crée un DsfrDataTable complet, avec sélection, tri et pagination (currentPage commence à 0)"
+  },
   "DsfrErrorPage": {
     "scope": "html",
     "prefix": "DsfrErrorPage",
@@ -464,6 +517,19 @@
       "/>"
     ],
     "description": "Crée un DsfrFileDownload"
+  },
+  "DsfrFileDownloadList": {
+    "scope": "html",
+    "prefix": "DsfrFileDownloadList",
+    "body": [
+      "<DsfrFileDownloadList",
+      "  title=\"${1:Documents à télécharger}\"",
+      "  :files=\"[",
+      "    { title: '${2:Document 1}', format: '${3:PDF}', size: '${4:61,88 ko}', href: '${5:/document-1.pdf}', download: '${6:document-1.pdf}' },",
+      "  ]\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrFileDownloadList"
   },
   "DsfrFileUpload": {
     "scope": "html",
@@ -603,6 +669,61 @@
       "<DsfrFranceConnect ${1:secure} />"
     ],
     "description": "Crée un DsfrFranceConnect"
+  },
+  "DsfrGrid": {
+    "scope": "html",
+    "prefix": "DsfrGrid",
+    "body": [
+      "<DsfrGrid gutters>",
+      "  <DsfrGridItem",
+      "    v-for=\"${1:item} in ${2:items}\"",
+      "    :key=\"${1:item}.${3:id}\"",
+      "    :span=\"12\"",
+      "    :md=\"6\"",
+      "    :lg=\"4\"",
+      "  >",
+      "    $4",
+      "  </DsfrGridItem>",
+      "</DsfrGrid>"
+    ],
+    "description": "Crée une grille responsive : une colonne sur mobile, deux à partir de md, trois à partir de lg"
+  },
+  "DsfrGrid (largeurs différentes)": {
+    "scope": "html",
+    "prefix": "DsfrGrid (largeurs différentes)",
+    "body": [
+      "<DsfrContainer>",
+      "  <DsfrGrid gutters>",
+      "    <DsfrGridItem",
+      "      :span=\"12\"",
+      "      :md=\"${1:8}\"",
+      "    >",
+      "      $2",
+      "    </DsfrGridItem>",
+      "    <DsfrGridItem",
+      "      :span=\"12\"",
+      "      :md=\"${3:4}\"",
+      "    >",
+      "      $4",
+      "    </DsfrGridItem>",
+      "  </DsfrGrid>",
+      "</DsfrContainer>"
+    ],
+    "description": "Crée une grille avec un contenu principal et une colonne latérale"
+  },
+  "DsfrGridItem": {
+    "scope": "html",
+    "prefix": "DsfrGridItem",
+    "body": [
+      "<DsfrGridItem",
+      "  :span=\"${1:12}\"",
+      "  :md=\"${2:6}\"",
+      "  :lg=\"${3:4}\"",
+      ">",
+      "  $4",
+      "</DsfrGridItem>"
+    ],
+    "description": "Crée un DsfrGridItem (à utiliser dans un DsfrGrid)"
   },
   "DsfrHeader": {
     "scope": "html",
@@ -919,6 +1040,41 @@
     ],
     "description": "Crée un DsfrModal avec des actions définies dans le script (voir le snippet vd-modal-actions)"
   },
+  "DsfrMultiselect": {
+    "scope": "html",
+    "prefix": "DsfrMultiselect",
+    "body": [
+      "<DsfrMultiselect",
+      "  v-model=\"${1:selectedIds}\"",
+      "  label=\"${2:Libellé}\"",
+      "  :hint=\"${3:hint}\"",
+      "  :options=\"[",
+      "    { id: '${4:option-1}', label: '${5:Option 1}' },",
+      "    { id: '${6:option-2}', label: '${7:Option 2}' },",
+      "  ]\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrMultiselect (v-model : tableau des id sélectionnés)"
+  },
+  "DsfrMultiselect (avec recherche)": {
+    "scope": "html",
+    "prefix": "DsfrMultiselect (avec recherche)",
+    "body": [
+      "<DsfrMultiselect",
+      "  v-model=\"${1:selectedIds}\"",
+      "  label=\"${2:Libellé}\"",
+      "  :options=\"${3:options}\"",
+      "  id-key=\"${4:id}\"",
+      "  label-key=\"${5:label}\"",
+      "  :filtering-keys=\"['${5:label}']\"",
+      "  :error-message=\"${6:errorMessage}\"",
+      "  :success-message=\"${7:successMessage}\"",
+      "  search",
+      "  select-all",
+      "/>"
+    ],
+    "description": "Crée un DsfrMultiselect avec recherche, sélection globale et validation"
+  },
   "DsfrNavigation": {
     "scope": "html",
     "prefix": "DsfrNavigation",
@@ -1075,6 +1231,14 @@
     ],
     "description": "Crée un DsfrPicture"
   },
+  "DsfrPictogram": {
+    "scope": "html",
+    "prefix": "DsfrPictogram",
+    "body": [
+      "<DsfrPictogram :svg-path=\"${1:svgPath}\" />"
+    ],
+    "description": "Crée un DsfrPictogram (SVG importé depuis @gouvfr/dsfr/dist/artwork/pictograms)"
+  },
   "DsfrVideo": {
     "scope": "html",
     "prefix": "DsfrVideo",
@@ -1146,6 +1310,36 @@
     ],
     "description": "Crée un DsfrRadioButtonSet"
   },
+  "DsfrRange": {
+    "scope": "html",
+    "prefix": "DsfrRange",
+    "body": [
+      "<DsfrRange",
+      "  v-model=\"${1:value}\"",
+      "  label=\"${2:Libellé}\"",
+      "  :hint=\"${3:hint}\"",
+      "  :min=\"${4:0}\"",
+      "  :max=\"${5:100}\"",
+      "  :step=\"${6:1}\"",
+      "  :message=\"${7:errorMessage}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrRange avec des bornes"
+  },
+  "DsfrRange (double)": {
+    "scope": "html",
+    "prefix": "DsfrRange (double)",
+    "body": [
+      "<DsfrRange",
+      "  v-model=\"${1:upperValue}\"",
+      "  v-model:lower-value=\"${2:lowerValue}\"",
+      "  label=\"${3:Libellé}\"",
+      "  :min=\"${4:0}\"",
+      "  :max=\"${5:100}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrRange à deux curseurs, pour choisir un intervalle"
+  },
   "DsfrSearchBar": {
     "scope": "html",
     "prefix": "DsfrSearchBar",
@@ -1173,6 +1367,35 @@
       "/>"
     ],
     "description": "Crée un DsfrSearchBar avec un label et un texte de bouton explicites"
+  },
+  "DsfrSegmented": {
+    "scope": "html",
+    "prefix": "DsfrSegmented",
+    "body": [
+      "<DsfrSegmented",
+      "  v-model=\"${1:selectedValue}\"",
+      "  name=\"${2:segmented}\"",
+      "  value=\"${3:value1}\"",
+      "  label=\"${4:Segment 1}\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrSegmented (à utiliser dans un DsfrSegmentedSet)"
+  },
+  "DsfrSegmentedSet": {
+    "scope": "html",
+    "prefix": "DsfrSegmentedSet",
+    "body": [
+      "<DsfrSegmentedSet",
+      "  v-model=\"${1:selectedValue}\"",
+      "  legend=\"${2:Légende}\"",
+      "  name=\"${3:segmented}\"",
+      "  :options=\"[",
+      "    { value: '${4:value1}', label: '${5:Segment 1}' },",
+      "    { value: '${6:value2}', label: '${7:Segment 2}' },",
+      "  ]\"",
+      "/>"
+    ],
+    "description": "Crée un DsfrSegmentedSet (choix unique parmi plusieurs segments)"
   },
   "DsfrSelect": {
     "scope": "html",
@@ -1681,6 +1904,44 @@
     ],
     "description": "Crée un DsfrToggleSwitch"
   },
+  "DsfrToggleSwitchGroup": {
+    "scope": "html",
+    "prefix": "DsfrToggleSwitchGroup",
+    "body": [
+      "<DsfrToggleSwitchGroup",
+      "  legend=\"${1:Légende}\"",
+      "  :toggle-switches=\"[",
+      "    { label: '${2:Option 1}', modelValue: ${3:option1}, 'onUpdate:modelValue': (value) => { ${3:option1} = value } },",
+      "    { label: '${4:Option 2}', modelValue: ${5:option2}, 'onUpdate:modelValue': (value) => { ${5:option2} = value } },",
+      "  ]\"",
+      "  borders",
+      "/>"
+    ],
+    "description": "Crée un DsfrToggleSwitchGroup (chaque interrupteur met à jour sa propre valeur)"
+  },
+  "DsfrTooltip": {
+    "scope": "html",
+    "prefix": "DsfrTooltip",
+    "body": [
+      "<DsfrTooltip content=\"${1:Contenu de l’infobulle}\">",
+      "  ${2:Aide}",
+      "</DsfrTooltip>"
+    ],
+    "description": "Crée un DsfrTooltip affiché au clic sur un bouton d’aide"
+  },
+  "DsfrTooltip (au survol)": {
+    "scope": "html",
+    "prefix": "DsfrTooltip (au survol)",
+    "body": [
+      "<DsfrTooltip",
+      "  content=\"${1:Contenu de l’infobulle}\"",
+      "  on-hover",
+      ">",
+      "  ${2:Texte à expliquer}",
+      "</DsfrTooltip>"
+    ],
+    "description": "Crée un DsfrTooltip affiché au survol ou au focus d’un texte"
+  },
   "DsfrTranscription": {
     "scope": "html",
     "prefix": "DsfrTranscription",
@@ -1691,5 +1952,65 @@
       "/>"
     ],
     "description": "Crée un DsfrTranscription"
+  },
+  "EdsfrAutocomplete": {
+    "scope": "html",
+    "prefix": "EdsfrAutocomplete",
+    "body": [
+      "<EdsfrAutocomplete",
+      "  v-model=\"${1:query}\"",
+      "  v-model:selection=\"${2:selection}\"",
+      "  label=\"${3:Libellé}\"",
+      "  :hint=\"${4:hint}\"",
+      "  :options=\"${5:options}.filter(option => option.toLowerCase().includes(${1:query}.toLowerCase()))\"",
+      "  label-visible",
+      "/>"
+    ],
+    "description": "Crée un EdsfrAutocomplete qui filtre un tableau local de chaînes"
+  },
+  "EdsfrAutocomplete (avec objets)": {
+    "scope": "html",
+    "prefix": "EdsfrAutocomplete (avec objets)",
+    "body": [
+      "<EdsfrAutocomplete",
+      "  v-model=\"${1:query}\"",
+      "  v-model:selection=\"${2:selection}\"",
+      "  label=\"${3:Libellé}\"",
+      "  :options=\"${4:options}\"",
+      "  :option-label=\"option => option.${5:label}\"",
+      "  :loading=\"${6:loading}\"",
+      "  label-visible",
+      "  @select=\"${7:onSelect(\\$event)}\"",
+      "/>"
+    ],
+    "description": "Crée un EdsfrAutocomplete dont les suggestions sont des objets fournis par le parent"
+  },
+  "VIcon": {
+    "scope": "html",
+    "prefix": "VIcon",
+    "body": [
+      "<VIcon name=\"${1:ri-information-line}\" />"
+    ],
+    "description": "Crée un VIcon décoratif"
+  },
+  "VIcon (avec libellé)": {
+    "scope": "html",
+    "prefix": "VIcon (avec libellé)",
+    "body": [
+      "<VIcon",
+      "  name=\"${1:ri-information-line}\"",
+      "  label=\"${2:Information}\"",
+      "  :scale=\"${3:1}\"",
+      "/>"
+    ],
+    "description": "Crée un VIcon porteur de sens, avec un libellé accessible"
+  },
+  "VIconOffline": {
+    "scope": "html",
+    "prefix": "VIconOffline",
+    "body": [
+      "<VIconOffline name=\"${1:ri:information-line}\" />"
+    ],
+    "description": "Crée un VIconOffline (les collections d’icônes doivent être fournies par l’application)"
   }
 }
