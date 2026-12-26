@@ -35,5 +35,34 @@
       "import '@gouvfr/dsfr/dist/scheme/scheme.min.css'             // Facultatif : Si les thèmes sont utilisés (thème sombre, thème clair)",
       "import '@gouvfr/dsfr/dist/utility/icons/icons.min.css'       // Facultatif : Si des icônes sont utilisées avec les classes \"fr-icon-...\""
     ]
+  },
+  "vd-modal-actions": {
+    "scope": "typescript",
+    "prefix": "vd-modal-actions",
+    "body": [
+      "import type { DsfrButtonProps } from '@gouvminint/vue-dsfr'",
+      "",
+      "import { ref } from 'vue'",
+      "",
+      "const ${1:opened} = ref(false)",
+      "",
+      "const ${2:actions}: DsfrButtonProps[] = [",
+      "  {",
+      "    label: '${3:Valider}',",
+      "    onClick: () => {",
+      "      $4",
+      "      ${1:opened}.value = false",
+      "    },",
+      "  },",
+      "  {",
+      "    label: '${5:Annuler}',",
+      "    secondary: true,",
+      "    onClick: () => {",
+      "      ${1:opened}.value = false",
+      "    },",
+      "  },",
+      "]"
+    ],
+    "description": "Crée les actions typées (DsfrButtonProps) d’un DsfrModal"
   }
 }
