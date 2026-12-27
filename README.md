@@ -4,9 +4,41 @@ Ensemble de snippets pour [VueDsfr](https://github.com/dnum-mi/vue-dsfr)
 
 ## Fonctionnalités
 
-Permet de facilement utiliser les composants de VueDsfr dans les SFC Vue :
+Permet de facilement utiliser les composants de VueDsfr dans les SFC Vue :
 
-![DsrfInputGroup](images/dsfr-input-anim.gif)
+![DsfrInputGroup](images/dsfr-input-anim.gif)
+
+Les snippets suivent l’API de **VueDsfr 9.4.1**, et chaque composant exporté par la bibliothèque en a au moins un.
+
+### Composants
+
+Dans un template, tapez le nom du composant, par exemple `DsfrInputGroup`. Les composants les plus courants ont aussi des variantes, indiquées entre parenthèses, par exemple `DsfrModal (confirmation)`.
+
+| Famille | Composants avec variantes |
+| --- | --- |
+| Mise en page | `DsfrContainer`, `DsfrGrid` |
+| Navigation | `DsfrHeader`, `DsfrFooter`, `DsfrFooterLink`, `DsfrTabs` |
+| Formulaires | `DsfrInputGroup`, `DsfrSelect`, `DsfrMultiselect`, `DsfrRange`, `DsfrSearchBar`, `EdsfrAutocomplete` |
+| Contenu | `DsfrCard`, `DsfrTile`, `DsfrTiles`, `DsfrTag`, `DsfrTags`, `DsfrBadge`, `VIcon` |
+| Données | `DsfrDataTable`, recommandé à la place de `DsfrTable` |
+| Actions et messages | `DsfrButton`, `DsfrModal`, `DsfrNotice`, `DsfrTooltip` |
+
+### Script
+
+Dans du JavaScript ou du TypeScript, tapez `vd-`.
+
+| Snippet | Effet |
+| --- | --- |
+| `vd-minimal-css` | Importe le CSS minimal du DSFR et de VueDsfr |
+| `vd-use-scheme` | Lit et change le thème |
+| `vd-init-scheme` | Impose un thème au chargement |
+| `vd-language-selector` | Crée la liste des langues de `DsfrLanguageSelector` |
+| `vd-random-id` | Crée un identifiant unique |
+| `vd-icon-collections` | Liste les icônes à embarquer pour un usage hors ligne |
+| `vd-icon-plugin`, `vd-icon-plugin-nuxt` | Fournissent ces icônes à l’application |
+| `vd-types` | Importe un type de props (TypeScript) |
+| `vd-button-props`, `vd-modal-actions` | Créent des boutons ou des actions de modale typés (TypeScript) |
+| `vd-data-table` | Crée les en-têtes et les lignes typés d’un `DsfrDataTable` (TypeScript) |
 
 ## Notes de publications
 
