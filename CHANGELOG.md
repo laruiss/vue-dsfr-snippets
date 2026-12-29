@@ -5,9 +5,6 @@
 
 ### Nouveautés
 
-* :sparkles: add script snippets for theme, types and offline icons ([7f20bb1](https://github.com/laruiss/vue-dsfr-snippets/commit/7f20bb1c46734683b87ad61ee0eae7ff3477f2d8))
-* :sparkles: add snippets for the remaining VueDsfr components ([4c8a09d](https://github.com/laruiss/vue-dsfr-snippets/commit/4c8a09dd4c3f3e1149233ea684f1d4ef8508402b))
-* :sparkles: add variants for tables, cards, modals, tabs and navigation ([77e210c](https://github.com/laruiss/vue-dsfr-snippets/commit/77e210c6fae24e60209ab947a2e2386b60b75d97))
 * ✨ ajoute des snippets de script pour le thème, les types et les icônes ([246240e](https://github.com/laruiss/vue-dsfr-snippets/commit/246240e5822feeaf22206ad0b37fcfe67c67510f))
 * ✨ ajoute des snippets pour tous les composants restants de VueDsfr ([a2d9b35](https://github.com/laruiss/vue-dsfr-snippets/commit/a2d9b358a9474e2c283e5472091b96d3e4137046))
 * ✨ ajoute des variantes pour les tableaux, cartes, modales, onglets et la navigation ([56854db](https://github.com/laruiss/vue-dsfr-snippets/commit/56854db637bb8868bc81ddd833ce046129c18a33))
