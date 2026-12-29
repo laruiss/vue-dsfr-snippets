@@ -2,6 +2,7 @@
 .vscode-test/**
 .github/**
 .tmp/**
+scripts/**
 node_modules/**
 .gitignore
 .gitattributes
