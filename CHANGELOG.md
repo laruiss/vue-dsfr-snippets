@@ -13,9 +13,9 @@
 
 ### Corrections
 
-* :bug: align existing snippets with VueDsfr 9.4.1 ([0dc9b79](https://github.com/laruiss/vue-dsfr-snippets/commit/0dc9b7954e87e128657812335c30f17f38c62473))
-* :bug: give the full DsfrBadge snippet its own prefix ([fc4518f](https://github.com/laruiss/vue-dsfr-snippets/commit/fc4518f3e803bb61b0ba9865cb57adb216e0e3f6))
-* :wheelchair: keep the label visible in the DsfrTag icon snippet ([65ea123](https://github.com/laruiss/vue-dsfr-snippets/commit/65ea123e21c2a4b4b9378ef00b6d547f092736c1))
+* 🐛 aligne les snippets existants sur VueDsfr 9.4.1 ([0dc9b79](https://github.com/laruiss/vue-dsfr-snippets/commit/0dc9b7954e87e128657812335c30f17f38c62473))
+* 🐛 donne son propre préfixe au snippet complet de DsfrBadge ([fc4518f](https://github.com/laruiss/vue-dsfr-snippets/commit/fc4518f3e803bb61b0ba9865cb57adb216e0e3f6))
+* ♿ garde le libellé visible dans le snippet DsfrTag avec icône ([65ea123](https://github.com/laruiss/vue-dsfr-snippets/commit/65ea123e21c2a4b4b9378ef00b6d547f092736c1))
 
 ## [1.2.0] - 2023-11-27
 
