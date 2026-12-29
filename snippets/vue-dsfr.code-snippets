@@ -69,7 +69,7 @@
   },
   "DsfrBadge complet": {
     "scope": "html",
-    "prefix": "DsfrBadge",
+    "prefix": "DsfrBadge (complet)",
     "body": [
         "<DsfrBadge",
         "  :label=\"${1:label}\"",
