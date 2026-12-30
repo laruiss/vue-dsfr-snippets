@@ -3,6 +3,7 @@
 .github/**
 .tmp/**
 scripts/**
+CLAUDE.md
 node_modules/**
 .gitignore
 .gitattributes
