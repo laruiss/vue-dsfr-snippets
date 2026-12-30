@@ -1,5 +1,22 @@
 # Change Log
 
+## [1.3.0](https://github.com/laruiss/vue-dsfr-snippets/compare/v1.2.0...v1.3.0) (2026-12-29)
+
+
+### Nouveautés
+
+* ✨ ajoute des snippets de script pour le thème, les types et les icônes ([246240e](https://github.com/laruiss/vue-dsfr-snippets/commit/246240e5822feeaf22206ad0b37fcfe67c67510f))
+* ✨ ajoute des snippets pour tous les composants restants de VueDsfr ([a2d9b35](https://github.com/laruiss/vue-dsfr-snippets/commit/a2d9b358a9474e2c283e5472091b96d3e4137046))
+* ✨ ajoute des variantes pour les tableaux, cartes, modales, onglets et la navigation ([56854db](https://github.com/laruiss/vue-dsfr-snippets/commit/56854db637bb8868bc81ddd833ce046129c18a33))
+* ✨ aligne les snippets sur VueDsfr 9.4.1 et ajoute des variantes ([58e9875](https://github.com/laruiss/vue-dsfr-snippets/commit/58e98755accc8fe333ba86ecca97ecff686fe0c4))
+
+
+### Corrections
+
+* 🐛 aligne les snippets existants sur VueDsfr 9.4.1 ([0dc9b79](https://github.com/laruiss/vue-dsfr-snippets/commit/0dc9b7954e87e128657812335c30f17f38c62473))
+* 🐛 donne son propre préfixe au snippet complet de DsfrBadge ([fc4518f](https://github.com/laruiss/vue-dsfr-snippets/commit/fc4518f3e803bb61b0ba9865cb57adb216e0e3f6))
+* ♿ garde le libellé visible dans le snippet DsfrTag avec icône ([65ea123](https://github.com/laruiss/vue-dsfr-snippets/commit/65ea123e21c2a4b4b9378ef00b6d547f092736c1))
+
 ## [1.2.0] - 2023-11-27
 
 - ajout du snippet pour le nouveau composant DsfrBackToTop
