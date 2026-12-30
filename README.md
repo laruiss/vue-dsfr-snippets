@@ -8,7 +8,7 @@ Permet de facilement utiliser les composants de VueDsfr dans les SFC Vue :
 
 ![DsfrInputGroup](images/dsfr-input-anim.gif)
 
-Les snippets suivent l’API de **VueDsfr 9.4.1**, et chaque composant exporté par la bibliothèque en a au moins un.
+Les snippets suivent l’API de **VueDsfr 9.5.0**, et chaque composant exporté par la bibliothèque en a au moins un.
 
 ### Composants
 
