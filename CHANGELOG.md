@@ -1,5 +1,12 @@
 # Change Log
 
+## [1.3.1](https://github.com/laruiss/vue-dsfr-snippets/compare/v1.3.0...v1.3.1) (2026-12-30)
+
+
+### Corrections
+
+* 🐛 corrige le nom du snippet DsfrButton avec icône et traduit la description de l’extension ([013c76e](https://github.com/laruiss/vue-dsfr-snippets/commit/013c76e38286fa7c544a1688a7594ea5e9068f87))
+
 ## [1.3.0](https://github.com/laruiss/vue-dsfr-snippets/compare/v1.2.0...v1.3.0) (2026-12-29)
 
 
