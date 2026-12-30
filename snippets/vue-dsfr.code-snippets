@@ -123,7 +123,7 @@
     ],
     "description": "Crée un DsfrButton avec toutes les options"
   },
-  "DsfrButton avec icone": {
+  "DsfrButton avec icône": {
     "scope": "html",
     "prefix": "DsfrButton (avec icône)",
     "body": [
